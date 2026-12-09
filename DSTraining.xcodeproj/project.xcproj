@@ -11,20 +11,20 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "DS Training (Workout-App)", "target-membership": [ "DS Training (Workout-App)" ] },
+    { "kind": "folder", "path": "DSTraining", "target-membership": [ "DSTraining" ] },
     {
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/DS Training (Workout-App).app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/DSTraining.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
       ],
     },
   ],
   "targets": [
     {
-      "name": "DS Training (Workout-App)",
+      "name": "DSTraining",
       "id": "000000000000000100000000",
-      "product": "Products/DS Training (Workout-App).app",
+      "product": "Products/DSTraining.app",
       "product-type": "application",
       "build-phases": [
         "compile-sources",
@@ -53,6 +53,7 @@
         "MARKETING_VERSION": "1.0",
         "PRODUCT_BUNDLE_IDENTIFIER": "devplaceholder.$(PROJECT_UNIQUE_VALUE:identifier).$(PRODUCT_NAME:rfc1034identifier)",
         "PRODUCT_NAME": "$(TARGET_NAME)",
+        "INFOPLIST_KEY_CFBundleDisplayName": "DS Training",
         "REGISTER_APP_GROUPS": "YES",
         "SDKROOT": "auto",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
