@@ -8,7 +8,7 @@ struct TimerEditView: View {
         List {
             TextField("Name", text: $timer.name).font(.headline)
 
-            Section("Steps · \(format(timer.total))") {
+            Section("Length: \(format(timer.total))") {
                 ForEach($timer.steps) { $step in
                     HStack {
                         TextField("Name", text: $step.name)
