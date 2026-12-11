@@ -32,6 +32,6 @@ struct TimerEditView: View {
             Button("Start", systemImage: "play.fill") { running = true }
                 .disabled(timer.steps.isEmpty)
         }
-        .fullScreenCover(isPresented: $running) { TimerRunView(steps: timer.steps) }
+        .fullScreenCover(isPresented: $running) { TimerRunView(timer: timer) }
     }
 }

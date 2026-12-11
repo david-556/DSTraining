@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-struct ContentView: View {
+struct TimerListView: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \TimerTemplate.name) private var timers: [TimerTemplate]
     @State private var running: TimerTemplate?
@@ -26,7 +26,7 @@ struct ContentView: View {
             }
             .navigationTitle("Timers")
             .navigationDestination(for: TimerTemplate.self) { TimerEditView(timer: $0) }
-            .fullScreenCover(item: $running) { TimerRunView(steps: $0.steps) }
+            .fullScreenCover(item: $running) { TimerRunView(timer: $0) }
             .toolbar {
                 Button("Add", systemImage: "plus") { context.insert(TimerTemplate()) }
             }
@@ -35,5 +35,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView().modelContainer(for: TimerTemplate.self, inMemory: true)
+    TimerListView().modelContainer(for: TimerTemplate.self, inMemory: true)
 }
