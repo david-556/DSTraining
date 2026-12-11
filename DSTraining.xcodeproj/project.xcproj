@@ -118,7 +118,7 @@
         "INFOPLIST_FILE": "DSTrainingWidget/Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "DS Training",
         "INFOPLIST_KEY_NSHumanReadableCopyright": "",
-                "LD_RUNPATH_SEARCH_PATHS": [
+        "LD_RUNPATH_SEARCH_PATHS": [
           "$(inherited)",
           "@executable_path/Frameworks",
           "@executable_path/../../Frameworks",
