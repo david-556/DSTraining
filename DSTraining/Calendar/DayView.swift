@@ -5,7 +5,7 @@ import SwiftData
 struct DayView: View {
     let day: Date
     @Environment(\.modelContext) private var context
-    @Query(sort: \Session.date) private var all: [Session]
+    @Query(sort: \Session.date, animation: .default) private var all: [Session]
     @State private var editing: Session?
 
     private var sessions: [Session] { all.filter { Calendar.current.isDate($0.date, inSameDayAs: day) } }

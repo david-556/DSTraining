@@ -27,7 +27,7 @@ struct GymDayView: View {
                 .onDelete { day.exercises.remove(atOffsets: $0) }
                 .onMove { day.exercises.move(fromOffsets: $0, toOffset: $1) }
 
-                Button("Add Exercise", systemImage: "plus") { day.exercises.append(Exercise()) }
+                Button("Add Exercise", systemImage: "plus") { withAnimation { day.exercises.append(Exercise()) } }
             }
         }
         .toolbar {
@@ -44,6 +44,7 @@ struct GymDayView: View {
 
 struct ExerciseEditView: View {
     @Binding var exercise: Exercise
+    @FocusState private var onNumber: Bool? // a number field is being edited
 
     var body: some View {
         Form {
@@ -60,11 +61,13 @@ struct ExerciseEditView: View {
                 LabeledContent("Weight") {
                     HStack {
                         TextField("0", value: blankBinding($exercise.prKg), format: .number).keyboardType(.decimalPad)
+                            .focused($onNumber, equals: true)
                         Text("kg")
                     }
                 }
                 LabeledContent("Reps") {
                     TextField("0", value: blankBinding($exercise.prReps), format: .number).keyboardType(.numberPad)
+                        .focused($onNumber, equals: true)
                 }
                 if exercise.prKg > 0 {
                     DatePicker("Date", selection: Binding { exercise.prDate ?? .now } set: { exercise.prDate = $0 },
@@ -73,6 +76,7 @@ struct ExerciseEditView: View {
             }
             .multilineTextAlignment(.trailing)
         }
+        .numberPadDone(onNumber == true)
         // New PR typed in → remember when.
         .onChange(of: [exercise.prKg, Double(exercise.prReps)]) { exercise.prDate = .now }
         .navigationTitle(exercise.name)

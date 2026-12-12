@@ -3,7 +3,7 @@ import SwiftData
 
 struct GymView: View {
     @Environment(\.modelContext) private var context
-    @Query(sort: \GymDay.created) private var days: [GymDay]
+    @Query(sort: \GymDay.created, animation: .default) private var days: [GymDay]
     @AppStorage("gymSeeded") private var seeded = false
 
     var body: some View {

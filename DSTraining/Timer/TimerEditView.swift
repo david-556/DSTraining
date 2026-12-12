@@ -23,7 +23,7 @@ struct TimerEditView: View {
                 Button("Add Step", systemImage: "plus") {
                     var step = timer.steps.last ?? Step()
                     step.id = UUID()
-                    timer.steps.append(step)
+                    withAnimation { timer.steps.append(step) }
                 }
             }
         }

@@ -3,6 +3,7 @@ import SwiftUI
 struct SessionEditView: View {
     @Bindable var session: Session
     @Environment(\.dismiss) private var dismiss
+    @FocusState private var onNumber: Bool? // a number field is being edited
 
     var body: some View {
         NavigationStack {
@@ -21,9 +22,9 @@ struct SessionEditView: View {
 
                 LabeledContent("Time") {
                     HStack {
-                        TextField("0", value: minutes, format: .number).frame(width: 50)
+                        TextField("0", value: minutes, format: .number).frame(width: 50).focused($onNumber, equals: true)
                         Text("min")
-                        TextField("0", value: secs, format: .number).frame(width: 40)
+                        TextField("0", value: secs, format: .number).frame(width: 40).focused($onNumber, equals: true)
                         Text("sec")
                     }
                 }
@@ -33,7 +34,7 @@ struct SessionEditView: View {
                 if session.hasDistance {
                     LabeledContent("Distance") {
                         HStack {
-                            TextField("0", value: km, format: .number)
+                            TextField("0", value: km, format: .number).focused($onNumber, equals: true)
                             Text("km")
                         }
                     }
@@ -45,6 +46,7 @@ struct SessionEditView: View {
                 TextField("Notes", text: $session.notes, axis: .vertical)
             }
             .toolbar { Button("Done") { dismiss() } }
+            .numberPadDone(onNumber == true)
         }
     }
 

@@ -3,7 +3,7 @@ import SwiftData
 
 struct TimerListView: View {
     @Environment(\.modelContext) private var context
-    @Query(sort: \TimerTemplate.name) private var timers: [TimerTemplate]
+    @Query(sort: \TimerTemplate.name, animation: .default) private var timers: [TimerTemplate]
     @State private var running: TimerTemplate?
 
     var body: some View {
@@ -15,8 +15,8 @@ struct TimerListView: View {
                             LabeledContent(timer.name, value: format(timer.total))
                             Button("Start", systemImage: "play.circle.fill") { running = timer }
                                 .labelStyle(.iconOnly)
-                                .font(.title)
-                                .frame(width: 44, height: 44) // Apple's minimum tap size
+                                .font(.system(size: 40))
+                                .frame(width: 56, height: 56)
                                 .buttonStyle(.borderless) // tap only the button, not the row
                                 .disabled(timer.steps.isEmpty)
                         }

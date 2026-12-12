@@ -3,7 +3,7 @@ import SwiftData
 
 nonisolated struct Step: Codable, Hashable, Identifiable {
     var id = UUID()
-    var name = "Stretch"
+    var name = "Step"
     var seconds = 30
 }
 
