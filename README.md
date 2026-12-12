@@ -1,6 +1,6 @@
 # DS Training
 
-A small personal iPhone app to track my training. Built with SwiftUI and SwiftData.
+A small personal iPhone app to track your training. Built with SwiftUI and SwiftData.
 
 ## Features
 
